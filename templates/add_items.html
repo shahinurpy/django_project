@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name ="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HTML Form</title>
+    </head>
+    <body>
+        <h2>Add new Itemes</h2>
+        <form action="{% url 'update' id%}"method="post">
+            {% csrf_token %}
+            <label for="title"> Title </label>
+            <br>
+            <input type="text" value="{{title}}" id="title" name="title">
+            <br>
+            <br>
+            <label for="describtion">Describtion </label>
+            <br>
+            <textarea name= "describtion" id="describtion">{{describtion}}</textarea>
+            <br>
+            <br>
+            <button type ="submit">Submit</button>
+            </form>
+    </body>
+
+</html>
