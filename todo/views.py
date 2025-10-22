@@ -45,7 +45,7 @@ def update(request, id):
 
     if request.method == "POST":
         title = request.POST.get("title")
-        describtion = request.POST.get("description")
+        describtion = request.POST.get("describtion")
 
         todo.title = title
         todo.describtion = describtion

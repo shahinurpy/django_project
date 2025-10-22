@@ -7,16 +7,16 @@
     </head>
     <body>
         <h2>Edit Itemes</h2>
-        <form action="{% url 'add-items'%}"method="post">
+        <form action="{% url 'update' id %}"method="post">
             {% csrf_token %}
             <label for="title"> Title </label>
             <br>
-            <input type="text" id="title" name="title">
+            <input type="text" id="title" value="{{title}}" name="title">
             <br>
             <br>
             <label for="describtion">Describtion </label>
             <br>
-            <textarea name= "describtion" id="describtion"></textarea>
+            <textarea name= "describtion" id="describtion">{{describtion}}</textarea>
             <br>
             <br>
             <button type ="submit">Submit</button>

@@ -7,7 +7,7 @@
     </head>
     <body>
         <h2>Add new Itemes</h2>
-        <form action="{% url 'update' id%}"method="post">
+        <form action="{% url 'add-items'%}"method="post">
             {% csrf_token %}
             <label for="title"> Title </label>
             <br>
