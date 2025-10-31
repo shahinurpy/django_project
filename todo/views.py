@@ -3,6 +3,8 @@ from django.http import HttpResponse
 from .models import Todo
 from django.shortcuts import render, get_object_or_404
 # Create your views here.
+from .form import TodoForm 
+from django.contrib import messages
 
 def home(request):
     return render (request, "home.html")
@@ -27,18 +29,26 @@ def get_all(request):
 
 
 def create(request):
-    if request.method== "POST":
-        
-        title = request.POST.get("title")
-        describtion = request.POST.get("describtion")
-        print(title, describtion)
-        data = Todo(title=title, describtion=describtion)
-        data.save()
-        print("data is save successfully")
-        return redirect ("get-all")
-        
-    return render(request, "add_items.html")
     
+    if request.method == "POST":
+        
+        form = TodoForm(request.POST,request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Add Items successfully")
+            return redirect("add-items")
+        
+        messages.error(request, "error adding items")
+        return redirect("add-items")
+
+    else:
+        
+        form = TodoForm()
+        context = {
+            "form": form
+        }
+    
+        return render(request, "add_items.html", context)
     
 def update(request, id):
     todo = Todo.objects.get(id=id)

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} registration Form {% endblock %}
+
+   {% block content %}
+   <h1>registration Form</h1>
+        <form action="{% url 'registration' %}"method="post">
+            {% csrf_token %}
+            <label for="username">Username</label>
+            {{form.username}}
+            <br>
+            <br>
+            <label for="username">Email</label>
+            {{form.email}}
+            <br>
+            <br>
+            <label for="username">Password</label>
+            {{form.password}}
+            <br>
+            <br>
+            <label for="username">Re-type Password</label>
+            {{form.password2}}
+            <br>
+            <br>
+            <button type="submit">Submit</button>
+        </form>
+
+         {% if messages %}
+
+        {% for message in messages %}
+
+        <p>{{message}}</p>
+
+        {% endfor %}
+
+        {% endif %}
+
+
+
+   {% endblock %}

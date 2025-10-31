@@ -8,13 +8,22 @@
     <body>
         <h1>{{html_title}}</h1>
         <ul>
-            {% for itemes in data %}
-                 <li>id: {{itemes.id}}</li>
-                 <li>title: {{itemes.title}}</li>
-                 <li>describtion: {{itemes.describtion}}</li>
-                 <li>create at: {{itemes.creat_at}}</li>
-                 <br>
-            {% endfor %}
-        </ul>
-    </body>
+  {% for itemes in data %}
+      <li>id: {{ itemes.id }}</li>
+      {% if itemes.image %}
+        <li>image: <img src="{{ itemes.image.url }}" alt=""style="width:300px> </li>
+    
+      {% else %}
+        <li>image: No image uploaded</li>
+      {% endif %}
+      <li>title: {{ itemes.title }}</li>
+      <li>description: {{ itemes.describtion }}</li>
+      <li>created at: {{ itemes.creat_at }}</li>
+      <br>
+  {% empty %}
+      <h2>No data found</h2>
+  {% endfor %}
+</ul>
+        
+</body>
 </html>

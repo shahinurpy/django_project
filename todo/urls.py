@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import get_all, about, home, delete, update, get_data_by_id, create
+from .views import get_all, about, home, delete, update, get_data_by_id,create
 urlpatterns = [
     path("home/", home, name= "home"),
     path("add-items/", create, name="add-items"),
